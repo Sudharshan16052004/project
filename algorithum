@@ -1,0 +1,244 @@
+ 1. MAIN PROGRAM FLOW
+
+ START
+• Initialize member array and total_members counter
+• Load existing data from file
+• Display current time and bank header
+• Enter main program loop
+
+ MAIN MENU LOOP
+• Display main menu options (Register, Login, Exit)
+• Get user choice
+• Execute corresponding function based on choice
+• Return to menu unless exit selected
+
+
+
+ 2. MEMBER REGISTRATION ALGORITHM
+
+ STEP 1: Capacity Check
+• Check if total_members < MAX_MEMBERS
+• If full → Display error message and return
+
+ STEP 2: Personal Information Input
+• Input: Name, DOB, Gender
+• Remove newline characters from inputs
+• Convert gender to uppercase
+
+ STEP 3: Contact Information Validation
+• Input email → Validate format (must contain @ and .)
+• Input phone → Validate format (exactly 10 digits)
+• If invalid → Display error and return
+
+ STEP 4: Username Validation
+• Input username
+• Check if username already exists
+• If exists → Display error and return
+
+ STEP 5: Password Setup
+• Input password → Validate (minimum 8 characters)
+• Input confirm password → Check if matches
+• If validation fails → Display error and return
+
+ STEP 6: ATM PIN Setup
+• Input ATM PIN → Validate (4 digits: 1000-9999)
+• Input confirm PIN → Check if matches
+• If validation fails → Display error and return
+
+ STEP 7: Account Creation
+• Generate unique account number
+• Set initial balance to 0.0
+• Set account status to active
+
+ STEP 8: Final Confirmation
+• Display all entered information
+• Ask user to confirm (Y/N)
+• If confirmed → Save member data and increment counter
+• If not → Cancel registration
+
+
+
+ 3. LOGIN ALGORITHM
+
+ AUTHENTICATION PROCESS
+• Input username and password
+• Search for username in member array
+• If found → Compare entered password with stored password
+• If match → Return user index
+• If no match → Return -1 (login failed)
+
+
+
+ 4. USER SESSION MANAGEMENT
+
+ POST-LOGIN MENU
+• Display user menu options
+• Handle user selections:
+  - View Account Info
+  - Deposit Money
+  - Withdraw Money
+  - Logout
+• Continue until logout selected
+
+
+
+ 5. DEPOSIT MONEY ALGORITHM
+
+ DEPOSIT PROCESS
+• Display current balance
+• Input deposit amount
+• Validate amount (must be positive)
+• If valid → Add amount to balance
+• Display new balance
+• Save data to file
+
+
+
+ 6. WITHDRAW MONEY ALGORITHM
+
+ WITHDRAWAL PROCESS
+• Display current balance
+• Input withdrawal amount
+• Validate amount (positive and ≤ balance)
+• Input ATM PIN for verification
+• If PIN correct → Deduct amount from balance
+• Display new balance
+• Save data to file
+
+
+
+ 7. VALIDATION ALGORITHMS
+
+ EMAIL VALIDATION
+• Check minimum length (≥ 5 characters)
+• Ensure contains one '@' symbol (not at start/end)
+• Ensure contains '.' after '@'
+• Return true if all conditions met
+
+ PHONE VALIDATION
+• Check exact length (10 digits)
+• Verify all characters are digits
+• Return true if valid
+
+ PASSWORD VALIDATION
+• Check minimum length (≥ 8 characters)
+• Return true if valid
+
+
+
+ 8. UTILITY FUNCTIONS
+
+ FIND USER
+• Loop through member array
+• Compare username with each member's username
+• Return index if found, -1 if not found
+
+ GENERATE ACCOUNT NUMBER
+• Use static base number (0000000000)
+• Add total_members count to base
+• Return unique account number
+
+ CLEAR INPUT BUFFER
+• Remove remaining characters from input buffer
+• Prevent input interference
+
+
+
+ 9. FILE OPERATIONS
+
+ SAVE TO FILE
+• Open file in write mode
+• Write total_members count
+• Write each member's data in pipe-separated format
+• Close file
+
+ LOAD FROM FILE
+• Open file in read mode
+• If file doesn't exist → Display "starting fresh" message
+• Read total_members count
+• Read each member's data
+• Close file and display loaded count
+
+
+
+ 10. DISPLAY FUNCTIONS
+
+ MAIN MENU DISPLAY
+• Show formatted header
+• List options: Register, Login, Exit
+• Show formatted footer
+
+ USER MENU DISPLAY
+• Show formatted header
+• List options: View Info, Deposit, Withdraw, Logout
+• Show formatted footer
+
+ ACCOUNT INFO DISPLAY
+• Show all member details:
+  - Personal info (name, DOB, gender)
+  - Contact info (email, phone)
+  - Account info (number, balance, status)
+
+
+
+ 11. PROGRAM STRUCTURE SUMMARY
+ DATA STRUCTURES
+• Member Array: Stores all user accounts
+• Bank Structure: Contains all user information fields
+• Static Variables: For account number generation
+
+ MAIN COMPONENTS
+• Registration Module: New user account creation
+• Authentication Module: User login verification
+• Transaction Module: Money deposit/withdrawal
+• File Management: Data persistence
+• Validation Module: Input verification
+
+ SECURITY FEATURES
+• Username uniqueness check
+• Password confirmation
+• PIN verification for withdrawals
+• Input validation at all levels
+
+ ERROR HANDLING
+• Invalid input detection
+• File operation error handling
+• Insufficient balance checks
+• Maximum capacity checks
+
+
+
+ 12. ALGORITHM COMPLEXITY
+ TIME COMPLEXITY
+• Registration: O(n) - username search
+• Login: O(n) - username search
+• Deposit/Withdraw: O(1) - direct access
+• File Operations: O(n) - all members
+• Validation: O(m) - input string length
+
+ SPACE COMPLEXITY
+• Overall: O(n) - n = MAX_MEMBERS
+• Per Member: O(1) - fixed structure size
+• File Storage: O(n) - proportional to members
+
+
+
+ 13. PROGRAM FLOW SUMMARY
+
+START → LOAD DATA → MAIN MENU → USER CHOICE
+    ↓
+REGISTER → VALIDATE → SAVE → MENU
+    ↓
+LOGIN → AUTHENTICATE → USER MENU → OPERATIONS
+    ↓
+DEPOSIT/WITHDRAW → VALIDATE → UPDATE → SAVE
+    ↓
+EXIT → SAVE DATA → END
+
+ KEY FEATURES
+• Menu-driven interface
+• Data persistence through file operations
+• Comprehensive input validation
+• Secure transaction handling
+• User-friendly error messages
+• Session-based user management
